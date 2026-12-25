@@ -159,7 +159,7 @@ fn validates_destinations_and_profile_names_and_key_paths() {
             .is_err()
         );
     }
-    for host in ["kiosk", "user@kiosk", "100.99.48.87", "user@[::1]", "::1"] {
+    for host in ["kiosk", "user@kiosk", "192.0.2.87", "user@[::1]", "::1"] {
         assert!(
             Profile {
                 backend: Backend::Ssh,
