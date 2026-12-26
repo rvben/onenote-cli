@@ -14,13 +14,12 @@ jobs:
         with:
           toolchain: 1.100.1  # upd: github-releases rust-lang/rust
           components: rustfmt, clippy
-      - run: cargo fmt -- --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked --all-targets
+      - run: make lint
+      - run: make test
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p 'test_release.py'
+      - run: make test-release PYTHON=python
 
   msrv:
     name: Minimum Rust version

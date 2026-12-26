@@ -1,5 +1,8 @@
 .PHONY: check lint test test-release msrv
 
+# Python interpreter for the release script tests (CI on Windows has only `python`).
+PYTHON ?= python3
+
 # Minimum supported Rust version, read from Cargo.toml.
 MSRV := $(shell sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
 
@@ -13,7 +16,7 @@ test:
 	cargo test --locked --all-targets
 
 test-release:
-	python3 -m unittest discover -s tests -p test_release.py
+	$(PYTHON) -m unittest discover -s tests -p test_release.py
 
 # Check that the crate builds with the declared minimum supported Rust version.
 msrv:
