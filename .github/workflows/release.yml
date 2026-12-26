@@ -42,7 +42,7 @@ jobs:
           args: --release --locked --out dist
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.compatibility }}
-          rust-toolchain: '1.100.0'
+          rust-toolchain: '1.100.1'
       - run: python scripts/release.py smoke dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
