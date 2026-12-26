@@ -37,6 +37,7 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
         with:
+          maturin-version: v1.14.1
           command: build
           args: --release --locked --out dist
           target: ${{ matrix.target }}
@@ -58,6 +59,7 @@ jobs:
           toolchain: 1.100.1  # upd: github-releases rust-lang/rust
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
         with:
+          maturin-version: v1.14.1
           command: sdist
           args: --out dist
       - run: cargo package --locked
